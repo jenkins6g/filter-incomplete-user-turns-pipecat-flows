@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+twilio
+pipecat-ai[silero, daily, openai, deepgram, cartesia, twilio, rime, local-smart-turn-v3]==0.0.101
+pipecat-ai-flows>=0.0.22
+aiofiles>=23.2.1
+python-dotenv
+loguru
+pydantic
+numpy
+python-multipart
+phonenumbers
+sqlalchemy
+psycopg2-binary
+boto3
+openai
+qdrant-client
