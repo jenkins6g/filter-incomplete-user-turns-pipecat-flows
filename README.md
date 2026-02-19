@@ -19,6 +19,7 @@ Core files:
 
 - `main.py`: FastAPI app + Twilio HTTP/WebSocket routes
 - `incomplete_turn_example_bot.py`: Pipecat pipeline for the incomplete-turn demo
+- `food_order_flow_nodes.py`: Pipecat Flows node definitions (pizza/sushi ordering flow)
 - `run.py`: local runner for uvicorn
 - `example.env`: env var template
 

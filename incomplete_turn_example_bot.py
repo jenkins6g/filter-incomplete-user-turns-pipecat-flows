@@ -27,7 +27,7 @@ from starlette.websockets import WebSocket
 from pipecat.turns.user_mute import AlwaysUserMuteStrategy
 from pipecat.processors.frame_processor import FrameDirection
 from pipecat_flows import FlowManager
-from pipecat.frames.frames import LLMRunFrame
+from food_order_flow_nodes import create_global_functions, create_initial_node
 load_dotenv(override=True)
 
 
@@ -173,6 +173,7 @@ async def run_incomplete_turn_example_websocket(
         llm=llm,
         context_aggregator=context_aggregator,
         transport=transport,
+        global_functions=create_global_functions(),
     )
 
     async def persist_local_artifacts():
@@ -231,14 +232,8 @@ async def run_incomplete_turn_example_websocket(
             logger.info("Audio recording started")
         except Exception as e:
             logger.warning(f"Failed to start audio recording: {e}")
-        
-        messages.append(
-            {
-                "role": "system",
-                "content": "Please introduce yourself to the user, asking them a question that will require a complete response. To start, say 'Let me start with a fun one. If you could travel anywhere in the world right now, where would you go and why?'",
-            }
-        )
-        await task.queue_frames([LLMRunFrame()])
+
+        await flow_manager.initialize(create_initial_node())
 
     @transport.event_handler("on_client_disconnected")
     async def on_client_disconnected(_transport, _client):
